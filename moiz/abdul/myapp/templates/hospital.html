@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Hospital{% endblock %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <h1 class="text-danger fw-bold">Partner Hospitals</h1>
+    <p class="text-muted">Hospitals that work with LifeLine to save lives.</p>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Hospital List ({{ hospitals|length }})</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-danger">
+                <tr>
+                    <th>#</th>
+                    <th>Hospital</th>
+                    <th>City</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for h in hospitals %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="fw-bold">{{ h.name }}</td>
+                    <td><span class="badge bg-secondary fs-6">{{ h.city }}</span></td>
+                    <td>{{ h.phone }}</td>
+                    <td>{{ h.email }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="/contact/" class="btn btn-outline-danger btn-lg">Contact Us</a>
+</div>
+{% endblock %}

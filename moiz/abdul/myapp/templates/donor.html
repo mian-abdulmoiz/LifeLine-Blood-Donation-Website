@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Donor{% endblock %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <h1 class="text-danger fw-bold">Available Donors</h1>
+    <p class="text-muted">These donors are ready to help. Contact them in case of an emergency.</p>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">Registered Donors ({{ donors|length }})</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Blood Group</th>
+                    <th>Age</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in donors %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="fw-bold">{{ d.name }}</td>
+                    <td><span class="badge bg-danger fs-6">{{ d.blood_group }}</span></td>
+                    <td>{{ d.age }}</td>
+                    <td>{{ d.phone }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="/signup/" class="btn btn-danger btn-lg">Become a Donor</a>
+</div>
+{% endblock %}

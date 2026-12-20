@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #dc3545, #7a0b17);
+        color: white;
+        border-radius: 20px;
+    }
+    .stat-box {
+        border-left: 5px solid #dc3545;
+    }
+    .step-icon {
+        font-size: 2.5rem;
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero p-5 mb-5 text-center shadow">
+    <h1 class="display-4 fw-bold">Donate Blood, Save Lives</h1>
+    <p class="lead mt-3 mb-4">
+        LifeLine connects blood donors with hospitals that urgently need them.
+        One donation can save up to three lives.
+    </p>
+    <a href="/signup/" class="btn btn-light btn-lg fw-bold text-danger me-2">Become a Donor</a>
+    <a href="/Donor/" class="btn btn-outline-light btn-lg">Find Donors</a>
+</div>
+
+<!-- Statistics -->
+<div class="row text-center mb-5">
+    <div class="col-md-3 col-6 mb-3">
+        <div class="card stat-box shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="text-danger fw-bold">500+</h2>
+                <p class="mb-0">Registered Donors</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6 mb-3">
+        <div class="card stat-box shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="text-danger fw-bold">50+</h2>
+                <p class="mb-0">Partner Hospitals</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6 mb-3">
+        <div class="card stat-box shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="text-danger fw-bold">1200+</h2>
+                <p class="mb-0">Donations Made</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6 mb-3">
+        <div class="card stat-box shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="text-danger fw-bold">8</h2>
+                <p class="mb-0">Blood Groups Covered</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works -->
+<h2 class="text-center text-danger fw-bold mb-4">How It Works</h2>
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="step-icon">📝</div>
+                <h5 class="card-title text-danger mt-2">1. Register</h5>
+                <p class="card-text">Sign up as a donor with your name, age and blood group.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="step-icon">🏥</div>
+                <h5 class="card-title text-danger mt-2">2. Get Matched</h5>
+                <p class="card-text">Hospitals post their needs and find donors with the right blood group.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="step-icon">❤️</div>
+                <h5 class="card-title text-danger mt-2">3. Donate</h5>
+                <p class="card-text">Visit the hospital, donate blood and help save a life.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blood Group Table -->
+<h2 class="text-center text-danger fw-bold mb-4">Who Can Donate to Whom?</h2>
+<div class="table-responsive mb-5">
+    <table class="table table-striped table-hover text-center align-middle">
+        <thead class="table-danger">
+            <tr>
+                <th>Blood Group</th>
+                <th>Can Donate To</th>
+                <th>Can Receive From</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="badge bg-danger">A+</span></td><td>A+, AB+</td><td>A+, A-, O+, O-</td></tr>
+            <tr><td><span class="badge bg-danger">A-</span></td><td>A+, A-, AB+, AB-</td><td>A-, O-</td></tr>
+            <tr><td><span class="badge bg-danger">B+</span></td><td>B+, AB+</td><td>B+, B-, O+, O-</td></tr>
+            <tr><td><span class="badge bg-danger">B-</span></td><td>B+, B-, AB+, AB-</td><td>B-, O-</td></tr>
+            <tr><td><span class="badge bg-danger">AB+</span></td><td>AB+</td><td>All groups</td></tr>
+            <tr><td><span class="badge bg-danger">AB-</span></td><td>AB+, AB-</td><td>A-, B-, AB-, O-</td></tr>
+            <tr><td><span class="badge bg-danger">O+</span></td><td>O+, A+, B+, AB+</td><td>O+, O-</td></tr>
+            <tr><td><span class="badge bg-danger">O-</span></td><td>All groups</td><td>O-</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Call to Action -->
+<div class="bg-dark text-white text-center p-5 rounded-3 shadow">
+    <h3 class="fw-bold">Ready to make a difference?</h3>
+    <p>Join the LifeLine network today. It takes less than a minute to register.</p>
+    <a href="/signup/" class="btn btn-danger btn-lg me-2">Sign Up</a>
+    <a href="/contact/" class="btn btn-outline-light btn-lg">Contact Us</a>
+</div>
+
+{% endblock %}

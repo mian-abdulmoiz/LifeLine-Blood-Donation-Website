@@ -1,0 +1,227 @@
+/* ================= BASE ================= */
+body {
+  background-color: #3a0508;
+  background-image: url("../images/blood_bg.gif");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #1f2328;
+  min-height: 100vh;
+}
+
+/* ================= NAVBAR ================= */
+.glass-nav {
+  position: sticky;
+  top: 14px;
+  z-index: 1000;
+  width: min(1140px, 94%);
+  margin: 14px auto 0;
+  padding: 1rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 205, 211, .42);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -2px 3px rgba(220,53,69,.18),
+    inset 0 0 22px rgba(255,255,255,.35),
+    0 10px 30px rgba(220,53,69,.20);
+}
+
+.glass-nav > .container { max-width: none; padding: 0 .35rem; }
+
+.glass-nav .navbar-brand {
+  font-size: 1.7rem;
+  letter-spacing: .5px;
+  color:#ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  position: relative;
+  z-index: 2;
+}
+.glass-nav .navbar-nav {
+  position: relative;
+  padding: 6px 4px;
+}
+.glass-nav .nav-link {
+  position: relative;
+  z-index: 2;
+  font-size: .95rem;
+  font-weight: 500;
+  padding: .45rem .95rem !important;
+  border-radius: 999px;
+  transition: color .25s, scale .22s ease-out;
+}
+
+.glass-nav .nav-link + .nav-link { margin-left: .35rem; }
+
+.glass-nav.navbar .navbar-nav .nav-link {
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+.glass-nav.navbar .navbar-nav .nav-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+}
+.glass-nav.navbar .navbar-nav .nav-link.active {
+  color: #ffffff;
+  font-weight: 500;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
+}
+
+.glass-nav .navbar-toggler { border-color: rgba(220,53,69,.4); }
+.glass-nav .navbar-toggler-icon { filter: invert(1); }
+
+/* sliding red pill */
+.nav-glider {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 1;
+  opacity: 0;
+  border-radius: 999px;
+  background: rgba(220, 53, 69, .22);
+  backdrop-filter: blur(6px) saturate(180%);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
+  border: 1px solid rgba(220,53,69,.4);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.55),
+    inset 0 -2px 3px rgba(220,53,69,.18),
+    0 4px 12px rgba(220,53,69,.22);
+   transition:
+    transform .35s ease-out,
+    width .35s ease-out,
+    height .35s ease-out,
+    scale .35s ease-out,
+    opacity .2s ease;
+  scale: 1;
+  pointer-events: none;
+  will-change: transform, width, height;
+    background: linear-gradient(
+    180deg,
+    rgba(255, 190, 196, .55) 0%,
+    rgba(220, 53, 69, .28) 45%,
+    rgba(176, 32, 48, .34) 100%
+  );
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .5);
+  box-shadow:
+    inset 0 -3px 5px rgba(120, 16, 28, .16),
+    0 4px 12px rgba(220, 53, 69, .22);
+}   
+
+.nav-glider.stretch { animation: pill-zoom .35s ease-out; }
+@keyframes pill-zoom {
+  0%   { scale: 0.82; }
+  100% { scale: 1; }
+}
+
+@media (max-width: 991px) {
+  .glass-nav { border-radius: 28px; overflow: visible; }
+  .glass-nav .navbar-nav { padding-top: .75rem; overflow: visible; }
+  .nav-glider { display: none; }
+  .glass-nav .nav-link.active {
+    background: rgba(220,53,69,.20);
+    border: 1px solid rgba(220,53,69,.35);
+    box-shadow:
+      inset 0 2px 2px rgba(255,255,255,.95),
+      inset 0 -3px 5px rgba(220,53,69,.2);
+  }
+}
+
+/* ================= PAGE CONTENT ================= */
+main { animation: rise .5s ease-out backwards; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* cards */
+main .card {
+  background: rgba(255, 228, 231, .55);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -2px 4px rgba(220,53,69,.10),
+    0 8px 24px rgba(220,53,69,.12) !important;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+main .card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(220,53,69,.45);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -2px 4px rgba(220,53,69,.12),
+    0 14px 34px rgba(220,53,69,.22) !important;
+}
+main .card.stat-box { border-left: 5px solid #dc3545; }
+main .card-header {
+  background: #dc3545 !important;
+  color: #fff !important;
+  border: 0;
+}
+
+/* hero (home) */
+main .hero {
+  background: #dc3545 !important;
+  border-radius: 20px;
+  box-shadow: none !important;
+}
+main .bg-dark.rounded-3 { border-radius: 20px !important; }
+
+/* tables */
+main .table thead th {
+  background: #fdecee !important;
+  color: #b02a37 !important;
+  border-bottom: 2px solid #dc3545;
+  font-weight: 600;
+}
+main .table tbody tr { transition: background .2s; }
+
+/* buttons */
+main .btn {
+  border-radius: 999px;
+  padding-left: 1.6rem; padding-right: 1.6rem;
+  font-weight: 600;
+  transition: transform .2s, background .2s, color .2s;
+}
+main .btn:hover { transform: translateY(-2px); }
+main .btn-danger { background: #dc3545; border-color: #dc3545; }
+main .btn-danger:hover { background: #b02a37; border-color: #b02a37; }
+
+/* forms */
+main .form-control, main .form-select,
+main input[type=text], main input[type=password],
+main input[type=email], main input[type=number], main textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: .7rem 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+main .form-control:focus, main .form-select:focus,
+main input:focus, main textarea:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 4px rgba(220,53,69,.15);
+  outline: none;
+}
+main .form-label { font-weight: 600; }
+
+/* badges */
+main .badge { border-radius: 999px; }
+/* readable headings and subtitles on the dark background */
+main > h1, main > h2,
+main > .text-center > h1,
+main > .text-center > h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+}
+main > .text-center > p.text-muted,
+main > p.text-muted {
+  color: rgba(255, 255, 255, .85) !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+}

@@ -1,11 +1,7 @@
 /* ================= BASE ================= */
 body {
   background-color: #3a0508;
-  background-image: url("../images/blood_bg.gif");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+
   color: #1f2328;
   min-height: 100vh;
 }
@@ -168,9 +164,79 @@ main .card-header {
 
 /* hero (home) */
 main .hero {
-  background: #dc3545 !important;
-  border-radius: 20px;
-  box-shadow: none !important;
+  position: relative;
+  background: rgba(190, 25, 50, .42) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 28px;
+  padding: 4rem 2rem !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .5),
+    inset 0 -3px 8px rgba(255, 120, 130, .22),
+    0 25px 60px rgba(120, 10, 30, .45) !important;
+  animation: heroIn .8s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding: .4rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .45);
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+main .hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: -.5px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, .45);
+  animation: heroUp .8s .15s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+main .hero p.lead {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+  animation: heroUp .8s .3s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+main .hero .btn-lg {
+  padding: .9rem 2.2rem;
+  font-size: 1.1rem;
+}
+main .hero .btn-light {
+  color: #b3122b !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+  animation:
+    heroUp .8s .45s cubic-bezier(.22, 1, .36, 1) backwards,
+    pulseRing 2.4s 1.6s infinite;
+}
+main .hero .btn-outline-light {
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, .7);
+  animation: heroUp .8s .55s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+main .hero .btn-outline-light:hover { background: rgba(255, 255, 255, .28); }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(30px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55), 0 10px 25px rgba(0, 0, 0, .25); }
+  70%  { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0), 0 10px 25px rgba(0, 0, 0, .25); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 10px 25px rgba(0, 0, 0, .25); }
+}
+@media (max-width: 576px) {
+  main .hero { padding: 2.5rem 1.25rem !important; }
 }
 main .bg-dark.rounded-3 { border-radius: 20px !important; }
 
@@ -224,4 +290,225 @@ main > .text-center > p.text-muted,
 main > p.text-muted {
   color: rgba(255, 255, 255, .85) !important;
   text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+}
+
+.bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* readable navbar on a bright video */
+.glass-nav {
+  background: rgba(150, 20, 40, .38) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, .35) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .45),
+    inset 0 -2px 4px rgba(255, 120, 130, .20),
+    0 10px 30px rgba(120, 10, 30, .35) !important;
+}
+.glass-nav.navbar .navbar-brand,
+.glass-nav.navbar .navbar-nav .nav-link {
+  color: #ffffff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+}
+.glass-nav.navbar .navbar-nav .nav-link:hover { color: #ffb3bb !important; }
+
+.glass-nav .navbar-brand { padding: 0; display: flex; align-items: center; }
+.brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  transform: scaleX(1.25);
+  transform-origin: left center;
+}
+
+@media (min-width: 992px) {
+  .glass-nav .nav-link {
+    transform: scale(1);
+    transition:
+      color .25s,
+      transform .5s cubic-bezier(.22, 1, .36, 1) 0s;
+  }
+  .glass-nav .nav-link.active {
+    transform: scale(1.12);
+    transition:
+      color .25s,
+      transform .5s cubic-bezier(.22, 1, .36, 1) .34s;
+  }
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+.glass-nav .nav-link { font-weight: 600; }
+
+main .hero h1 {
+  font-family: 'Metal Mania', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+/* ===== hero without a card: text straight on the video ===== */
+main .hero {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 5rem 1rem 4rem !important;
+}
+main .hero h1 {
+  color: #fff;
+  text-shadow:
+    0 0 30px rgba(225, 29, 72, .75),
+    0 4px 14px rgba(0, 0, 0, .9);
+}
+main .hero p.lead {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
+}
+.hero-badge {
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid rgba(255, 255, 255, .5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+main .hero .btn-outline-light {
+  background: rgba(0, 0, 0, .3);
+}  
+
+/* ===== fancy hero buttons ===== */
+main .hero .btn-lg {
+  position: relative;
+  overflow: hidden;
+  margin: .4rem .5rem;
+  padding: 1rem 2.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  border-radius: 999px;
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s, background .3s, color .3s, border-color .3s;
+}
+
+/* arrow icon */
+main .hero .btn-lg::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: .6rem;
+  transition: transform .3s;
+}
+
+/* Become a Donor: solid red glass */
+main .hero .btn-light {
+  background: #e11d48;
+  border: 2px solid rgba(255, 255, 255, .55);
+  color: #fff !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .45),
+    inset 0 -3px 6px rgba(120, 10, 30, .35),
+    0 10px 28px rgba(225, 29, 72, .6);
+  animation: heroUp .8s .45s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+main .hero .btn-light::after { animation: nudge 1.6s ease-in-out infinite; }
+main .hero .btn-light:hover {
+  background: #f43f5e;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .5),
+    inset 0 -3px 6px rgba(120, 10, 30, .35),
+    0 16px 36px rgba(225, 29, 72, .8);
+}
+main .hero .btn-light:hover::after { animation: none; transform: translateX(8px); }
+main .hero .btn-light:active { transform: translateY(0) scale(.98); }
+
+/* Find Donors: dark glass with a white outline */
+main .hero .btn-outline-light {
+  background: rgba(0, 0, 0, .3);
+  border: 2px solid rgba(255, 255, 255, .75);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .3),
+    0 8px 24px rgba(0, 0, 0, .35);
+  animation: heroUp .8s .55s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+main .hero .btn-outline-light:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #be123c;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(255, 255, 255, .35);
+}
+main .hero .btn-outline-light:hover::after { transform: translateX(8px); }
+main .hero .btn-outline-light:active { transform: translateY(0) scale(.98); }
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(5px); }
+}
+
+/* magnetic "Become a Donor" button */
+main .hero .btn-light {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s, background .3s, color .3s, border-color .3s,
+    translate .55s cubic-bezier(.34, 1.56, .64, 1);   /* springy return */
+}
+main .hero .btn-light.magnet {
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s, background .3s, color .3s, border-color .3s,
+    translate .12s ease-out;                          /* quick follow */
+}
+
+
+main .hero p.lead {
+  display: block;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #ffffff;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow:
+    0 0 4px rgba(0, 0, 0, .9),
+    0 0 10px rgba(0, 0, 0, .85),
+    0 0 22px rgba(0, 0, 0, .8),
+    0 2px 3px rgba(0, 0, 0, .9);
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: .4px;
+  line-height: 1.7;
+  color: #ffe1e6;
+}
+
+/* glass-break shards of "Find Donors" */
+.shatter-box { position: absolute; pointer-events: none; z-index: 50; }
+.shatter-box .btn { transition: none; animation: none !important; will-change: transform, opacity; }
+main .hero .btn-outline-light.is-hover {
+  background: #fff;
+  border-color: #fff;
+  color: #be123c;
 }

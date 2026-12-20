@@ -6,14 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LifeLine | {% block title %}Home{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
+    <video class="bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="{% static 'images/bg.mp4' %}" type="video/mp4">
+</video>
 
     <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/">LifeLine</a>
+            <a class="navbar-brand" href="/"><img src="{% static 'images/logo.png' %}" alt="LifeLine" class="brand-logo"></a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
@@ -176,6 +185,163 @@
             glider.style.transition = '';
         }
     });
+    if (document.fonts) {
+        document.fonts.ready.then(function () {
+            if (current > -1) {
+                glider.style.transition = 'none';
+                moveTo(current);
+                void glider.offsetWidth;
+                glider.style.transition = '';
+            }
+        });
+    }
+})();
+</script>
+
+<script>
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var RANGE = 90;        /* px around the button where it starts to attract */
+    var STRENGTH = 0.3;    /* how strongly it follows the mouse */
+    var MAX_X = 22, MAX_Y = 14;   /* the most it can move, in px */
+    var curX = 0, curY = 0;
+
+    function setShift(btn, x, y) {
+        curX = x; curY = y;
+        btn.style.setProperty('--mx', x + 'px');
+        btn.style.setProperty('--my', y + 'px');
+    }
+
+    document.addEventListener('mousemove', function (e) {
+        var btn = document.querySelector('main .hero .btn-light');
+        if (!btn) return;
+        var r = btn.getBoundingClientRect();
+        var cx = r.left + r.width / 2 - curX;     /* button centre without its own shift */
+        var cy = r.top + r.height / 2 - curY;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
+        var near = Math.abs(dx) < r.width / 2 + RANGE && Math.abs(dy) < r.height / 2 + RANGE;
+        if (near) {
+            btn.classList.add('magnet');
+            setShift(btn,
+                Math.max(-MAX_X, Math.min(MAX_X, dx * STRENGTH)),
+                Math.max(-MAX_Y, Math.min(MAX_Y, dy * STRENGTH)));
+        } else if (btn.classList.contains('magnet')) {
+            btn.classList.remove('magnet');
+            setShift(btn, 0, 0);
+        }
+    });
+
+    document.addEventListener('mouseleave', function () {
+        var btn = document.querySelector('main .hero .btn-light');
+        if (btn) { btn.classList.remove('magnet'); setShift(btn, 0, 0); }
+    });
+})();
+</script>
+<script>
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var COLS = 6, ROWS = 2;          /* 6 x 2 cells, each split in 2 triangles = 24 shards */
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function shatter(btn) {
+        var parent = btn.parentNode;
+        if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+        var pr = parent.getBoundingClientRect();
+        var br = btn.getBoundingClientRect();
+
+        var box = document.createElement('div');
+        box.className = 'shatter-box';
+        box.style.left = (br.left - pr.left) + 'px';
+        box.style.top = (br.top - pr.top) + 'px';
+        box.style.width = br.width + 'px';
+        box.style.height = br.height + 'px';
+
+        var shards = [];
+        for (var r = 0; r < ROWS; r++) {
+            for (var c = 0; c < COLS; c++) {
+                var x0 = c / COLS * 100, x1 = (c + 1) / COLS * 100;
+                var y0 = r / ROWS * 100, y1 = (r + 1) / ROWS * 100;
+                var tris = ((r + c) % 2 === 0)
+                    ? [[x0, y0, x1, y0, x1, y1], [x0, y0, x1, y1, x0, y1]]
+                    : [[x1, y0, x1, y1, x0, y1], [x0, y0, x1, y0, x0, y1]];
+
+                tris.forEach(function (t) {
+                    var el = btn.cloneNode(true);
+                    el.classList.add('is-hover');
+                    el.removeAttribute('href');
+                    el.style.cssText =
+                        'position:absolute;left:0;top:0;margin:0;' +
+                        'width:' + br.width + 'px;height:' + br.height + 'px;' +
+                        'clip-path:polygon(' + t[0] + '% ' + t[1] + '%,' +
+                        t[2] + '% ' + t[3] + '%,' + t[4] + '% ' + t[5] + '%);';
+
+                    var cx = (t[0] + t[2] + t[4]) / 3;      /* shard centre, in % */
+                    var cy = (t[1] + t[3] + t[5]) / 3;
+                    var goesUp = Math.random() < 0.45;      /* about 45% of shards jump up first */
+                    shards.push({
+                        el: el,
+                        dx: (cx - 50) / 50 * rand(90, 250) + rand(-25, 25),
+                        up: goesUp ? rand(50, 140) : 0,      /* how high it jumps, in px */
+                        dy: (cy - 50) / 50 * 30 + rand(110, 230),
+                        rot: rand(-110, 110),
+                        dur: goesUp ? rand(1.0, 1.4) : rand(.75, 1.05)
+                    });
+                    box.appendChild(el);
+                });
+            }
+        }
+
+        parent.appendChild(box);
+        btn.style.visibility = 'hidden';
+
+        setTimeout(function () {          /* a short moment as one cracked piece */
+            shards.forEach(function (o) {
+                var end = 'translate(' + o.dx + 'px,' + o.dy + 'px) rotate(' + o.rot + 'deg)';
+                var frames;
+                if (o.up > 0) {
+                    frames = [
+                        { transform: 'translate(0px,0px) rotate(0deg)', opacity: 1, offset: 0,
+                          easing: 'cubic-bezier(.2,.7,.4,1)' },                 /* rises, slowing down */
+                        { transform: 'translate(' + (o.dx * .45) + 'px,' + (-o.up) + 'px) rotate(' + (o.rot * .45) + 'deg)',
+                          opacity: 1, offset: .38,
+                          easing: 'cubic-bezier(.55,0,.9,.55)' },               /* falls, speeding up */
+                        { transform: end, opacity: 0, offset: 1 }
+                    ];
+                } else {
+                    frames = [
+                        { transform: 'translate(0px,0px) rotate(0deg)', opacity: 1, offset: 0,
+                          easing: 'cubic-bezier(.2,.7,.3,1)' },
+                        { transform: end, opacity: 0, offset: 1 }
+                    ];
+                }
+                o.el.animate(frames, { duration: o.dur * 1000, fill: 'forwards' });
+            });
+        }, 70);
+        setTimeout(function () {
+            box.remove();
+            btn.style.visibility = '';
+        }, 1700);
+    }
+
+    document.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var btn = e.target.closest('main .hero .btn-outline-light');
+        if (!btn) return;
+        if (btn.dataset.go === '1') { btn.dataset.go = ''; return; }   /* let the real click through */
+        e.preventDefault();
+        e.stopPropagation();
+        if (btn.dataset.busy === '1') return;
+        btn.dataset.busy = '1';
+        shatter(btn);
+        setTimeout(function () {
+            btn.dataset.go = '1';
+            btn.click();
+            btn.dataset.busy = '';
+        }, 450);
+    }, true);
 })();
 </script>
 

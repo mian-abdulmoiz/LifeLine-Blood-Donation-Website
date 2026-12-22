@@ -303,8 +303,8 @@ main > p.text-muted {
 /* readable navbar on a bright video */
 .glass-nav {
   background: rgba(150, 20, 40, .38) !important;
-  backdrop-filter: blur(22px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  backdrop-filter: blur(12px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(170%) !important;
   border: 1px solid rgba(255, 255, 255, .35) !important;
   box-shadow:
     inset 0 2px 2px rgba(255, 255, 255, .45),
@@ -511,4 +511,1339 @@ main .hero .btn-outline-light.is-hover {
   background: #fff;
   border-color: #fff;
   color: #be123c;
+}
+
+/* ===== Home cards: dark red glass, glowing text, animations ===== */
+main:has(.hero) .card {
+  background: rgba(22, 6, 12, .5) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 22px;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .3),
+    0 0 0 1px rgba(225, 29, 72, .25),
+    0 14px 34px rgba(0, 0, 0, .45) !important;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .35s;
+}
+main:has(.hero) .card.stat-box { border-left: 5px solid #ff2d55; }
+
+/* hover: lift, grow, glow */
+main:has(.hero) .card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(255, 110, 130, .85);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .4),
+    0 0 0 1px rgba(255, 90, 115, .6),
+    0 18px 40px rgba(0, 0, 0, .5),
+    0 0 36px rgba(225, 29, 72, .6) !important;
+}
+
+/* glowing text */
+main:has(.hero) .card h1,
+main:has(.hero) .card h2,
+main:has(.hero) .card h3,
+main:has(.hero) .card h4,
+main:has(.hero) .card h5,
+main:has(.hero) .card h6 {
+  color: #fff !important;
+  text-shadow: 0 0 10px rgba(255, 90, 115, .75), 0 0 26px rgba(225, 29, 72, .55);
+}
+main:has(.hero) .card p,
+main:has(.hero) .card .card-text {
+  color: rgba(255, 255, 255, .9) !important;
+  text-shadow: 0 0 8px rgba(255, 120, 140, .4);
+}
+main:has(.hero) .card .text-muted { color: rgba(255, 255, 255, .75) !important; }
+
+/* stat numbers: bright red-pink glow that pulses */
+main:has(.hero) .card.stat-box .text-danger,
+main:has(.hero) .card.stat-box h1,
+main:has(.hero) .card.stat-box h2,
+main:has(.hero) .card.stat-box h3,
+main:has(.hero) .card.stat-box h4 {
+  color: #ff6b81 !important;
+  animation: numGlow 3s ease-in-out infinite;
+}
+@keyframes numGlow {
+  0%, 100% { text-shadow: 0 0 8px rgba(255, 70, 100, .8), 0 0 20px rgba(225, 29, 72, .6); }
+  50%      { text-shadow: 0 0 14px rgba(255, 90, 115, 1), 0 0 36px rgba(225, 29, 72, .9); }
+}
+
+/* scroll reveal (the script adds and removes these classes) */
+main .card.reveal-card {
+  opacity: 0;
+  transform: translateY(46px) scale(.95);
+  transition:
+    opacity .7s ease var(--d, 0s),
+    transform .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s);
+}
+main .card.reveal-card.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Home cards: same liquid glass as the navbar, bright white text ===== */
+main:has(.hero) .card {
+  background: rgba(150, 20, 40, .38) !important;
+  backdrop-filter: blur(12px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, .35) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .45),
+    inset 0 -2px 4px rgba(255, 120, 130, .20),
+    0 10px 30px rgba(120, 10, 30, .35) !important;
+}
+main:has(.hero) .card.stat-box { border-left: 5px solid rgba(255, 255, 255, .8) !important; }
+
+main:has(.hero) .card:hover {
+  border-color: rgba(255, 255, 255, .6) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .55),
+    inset 0 -2px 4px rgba(255, 120, 130, .25),
+    0 18px 40px rgba(120, 10, 30, .5) !important;
+}
+
+/* all text inside the cards: bright white, same readable shadow as the navbar */
+main:has(.hero) .card,
+main:has(.hero) .card h1,
+main:has(.hero) .card h2,
+main:has(.hero) .card h3,
+main:has(.hero) .card h4,
+main:has(.hero) .card h5,
+main:has(.hero) .card h6,
+main:has(.hero) .card p,
+main:has(.hero) .card span,
+main:has(.hero) .card small,
+main:has(.hero) .card .card-text,
+main:has(.hero) .card .text-danger,
+main:has(.hero) .card .text-muted {
+  color: #ffffff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6) !important;
+}
+
+/* stat numbers: plain bright white, no pulsing glow */
+main:has(.hero) .card.stat-box .text-danger,
+main:has(.hero) .card.stat-box h1,
+main:has(.hero) .card.stat-box h2,
+main:has(.hero) .card.stat-box h3,
+main:has(.hero) .card.stat-box h4 {
+  color: #ffffff !important;
+  animation: none !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6) !important;
+}
+
+/* ===== thinner outline on the Home cards ===== */
+main:has(.hero) .card {
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .3),
+    inset 0 -1px 3px rgba(255, 120, 130, .15),
+    0 10px 30px rgba(120, 10, 30, .35) !important;
+}
+main:has(.hero) .card.stat-box {
+  border-left: 2px solid rgba(255, 255, 255, .5) !important;
+}
+main:has(.hero) .card:hover {
+  border-color: rgba(255, 255, 255, .35) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .4),
+    inset 0 -1px 3px rgba(255, 120, 130, .2),
+    0 18px 40px rgba(120, 10, 30, .5) !important;
+}
+
+/* ===== section headings: "How It Works" and "Who Can Donate to Whom?" ===== */
+main > h2.text-danger {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #ffffff !important;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, .7),
+    0 0 18px rgba(0, 0, 0, .55);
+}
+
+/* ===== frosted white glass panels: How It Works + Who Can Donate ===== */
+main .home-panel {
+  background: rgba(255, 255, 255, .58);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 28px;
+  padding: 2.5rem 2rem 2rem;
+  margin-bottom: 3rem;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .85),
+    0 14px 40px rgba(0, 0, 0, .35);
+}
+main .home-panel > .mb-5 { margin-bottom: 0 !important; }
+
+/* panel headings */
+main .home-panel h2.text-danger {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #5c0b1c !important;
+  text-shadow: none !important;
+}
+
+/* the 3 step cards inside the first panel: white glass, dark text */
+main:has(.hero) .home-panel .card {
+  background: rgba(255, 255, 255, .65) !important;
+  border: 1px solid rgba(179, 18, 43, .22) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .9),
+    0 8px 22px rgba(120, 10, 30, .18) !important;
+}
+main:has(.hero) .home-panel .card:hover {
+  border-color: rgba(179, 18, 43, .5) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .9),
+    0 16px 34px rgba(120, 10, 30, .3) !important;
+}
+main:has(.hero) .home-panel .card h1,
+main:has(.hero) .home-panel .card h2,
+main:has(.hero) .home-panel .card h3,
+main:has(.hero) .home-panel .card h4,
+main:has(.hero) .home-panel .card h5,
+main:has(.hero) .home-panel .card h6 {
+  color: #9b0f2c !important;
+  text-shadow: none !important;
+}
+main:has(.hero) .home-panel .card,
+main:has(.hero) .home-panel .card p,
+main:has(.hero) .home-panel .card span,
+main:has(.hero) .home-panel .card small,
+main:has(.hero) .home-panel .card .card-text,
+main:has(.hero) .home-panel .card .text-muted {
+  color: #2b0f15 !important;
+  text-shadow: none !important;
+}
+
+/* the donation chart in the second panel */
+main .home-panel .table > :not(caption) > * > * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #2b0f15 !important;
+  border-color: rgba(179, 18, 43, .15) !important;
+}
+main .home-panel .table thead th {
+  background: rgba(179, 18, 43, .14) !important;
+  color: #5c0b1c !important;
+  border-bottom: 2px solid rgba(179, 18, 43, .5) !important;
+}
+main .home-panel .table tbody tr:nth-child(even) > * {
+  background-color: rgba(255, 255, 255, .45) !important;
+}
+main .home-panel .table tbody tr:hover > * {
+  background-color: rgba(179, 18, 43, .12) !important;
+}
+
+@media (max-width: 576px) {
+  main .home-panel { padding: 1.75rem 1rem 1.25rem; border-radius: 22px; }
+}
+
+/* ===== How It Works: transparent glossy red glass ===== */
+main section.home-panel:first-of-type {
+  position: relative;
+  background: rgba(200, 25, 55, .22);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, .35);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .7),
+    inset 0 -3px 6px rgba(255, 90, 110, .25),
+    0 14px 40px rgba(120, 10, 30, .4);
+}
+
+/* glossy light reflection across the top */
+main section.home-panel:first-of-type::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 42%;
+  border-radius: 28px 28px 50% 50% / 28px 28px 20px 20px;
+  background: rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+main section.home-panel:first-of-type > * { position: relative; z-index: 1; }
+
+/* heading turns white so it reads on the red glass */
+main section.home-panel:first-of-type > h2.text-danger {
+  color: #ffffff !important;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, .6),
+    0 0 16px rgba(0, 0, 0, .4) !important;
+}
+
+/* ===== How It Works: no outer card, navbar-style inner cards ===== */
+main section.home-panel:first-of-type {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 3rem;
+}
+main section.home-panel:first-of-type::before { display: none !important; }
+
+/* heading */
+main section.home-panel:first-of-type > h2.text-danger {
+  color: #ffffff !important;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, .75),
+    0 0 18px rgba(0, 0, 0, .6) !important;
+}
+
+/* the 3 cards: same glass as the navbar */
+main:has(.hero) section.home-panel:first-of-type .card {
+  background: rgba(150, 20, 40, .38) !important;
+  backdrop-filter: blur(12px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .3),
+    inset 0 -1px 3px rgba(255, 120, 130, .15),
+    0 10px 30px rgba(120, 10, 30, .35) !important;
+}
+main:has(.hero) section.home-panel:first-of-type .card:hover {
+  border-color: rgba(255, 255, 255, .35) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .4),
+    inset 0 -1px 3px rgba(255, 120, 130, .2),
+    0 18px 40px rgba(120, 10, 30, .5) !important;
+}
+
+/* bright white text in the cards */
+main:has(.hero) section.home-panel:first-of-type .card,
+main:has(.hero) section.home-panel:first-of-type .card h1,
+main:has(.hero) section.home-panel:first-of-type .card h2,
+main:has(.hero) section.home-panel:first-of-type .card h3,
+main:has(.hero) section.home-panel:first-of-type .card h4,
+main:has(.hero) section.home-panel:first-of-type .card h5,
+main:has(.hero) section.home-panel:first-of-type .card h6,
+main:has(.hero) section.home-panel:first-of-type .card p,
+main:has(.hero) section.home-panel:first-of-type .card span,
+main:has(.hero) section.home-panel:first-of-type .card small,
+main:has(.hero) section.home-panel:first-of-type .card .card-text,
+main:has(.hero) section.home-panel:first-of-type .card .text-danger,
+main:has(.hero) section.home-panel:first-of-type .card .text-muted {
+  color: #ffffff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6) !important;
+}
+
+/* ===== small glass card behind only the "How It Works" heading ===== */
+main section.home-panel:first-of-type > h2.text-danger {
+  display: table;
+  margin: 0 auto 2rem !important;
+  padding: .7rem 2.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  background: rgba(150, 20, 40, .38);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .35),
+    inset 0 -1px 3px rgba(255, 120, 130, .15),
+    0 10px 30px rgba(120, 10, 30, .35);
+}
+
+/* ===== Who Can Donate to Whom: no outer card, small heading card, liquid glass table ===== */
+main section.home-panel:not(:first-of-type) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 3rem;
+}
+
+/* small glass card behind only the heading */
+main section.home-panel:not(:first-of-type) > h2.text-danger {
+  display: table;
+  margin: 0 auto 2rem !important;
+  padding: .7rem 2.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: #ffffff !important;
+  background: rgba(150, 20, 40, .38);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .75), 0 0 18px rgba(0, 0, 0, .6) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .35),
+    inset 0 -1px 3px rgba(255, 120, 130, .15),
+    0 10px 30px rgba(120, 10, 30, .35);
+}
+
+/* the table: same liquid glass as the navbar */
+main section.home-panel:not(:first-of-type) .table-responsive {
+  background: rgba(150, 20, 40, .38);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .35),
+    inset 0 -1px 3px rgba(255, 120, 130, .15),
+    0 10px 30px rgba(120, 10, 30, .35);
+}
+main section.home-panel:not(:first-of-type) .table > :not(caption) > * > * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+  border-color: rgba(255, 255, 255, .15) !important;
+}
+main section.home-panel:not(:first-of-type) .table thead th {
+  background: rgba(255, 255, 255, .12) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .45) !important;
+}
+main section.home-panel:not(:first-of-type) .table tbody tr:nth-child(even) > * {
+  background-color: rgba(255, 255, 255, .07) !important;
+}
+main section.home-panel:not(:first-of-type) .table tbody tr:hover > * {
+  background-color: rgba(255, 255, 255, .14) !important;
+}
+
+/* blood group column: white badges that grow on hover */
+main section.home-panel:not(:first-of-type) .table td:first-child,
+main section.home-panel:not(:first-of-type) .table th:first-child { cursor: pointer; }
+main section.home-panel:not(:first-of-type) .table .badge {
+  display: inline-block;
+  background: #ffffff !important;
+  color: #9b0f2c !important;
+  text-shadow: none;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s;
+}
+main section.home-panel:not(:first-of-type) .table td:first-child:hover .badge,
+main section.home-panel:not(:first-of-type) .table th:first-child:hover .badge {
+  transform: scale(1.5);
+  box-shadow: 0 0 18px rgba(255, 255, 255, .85), 0 6px 16px rgba(0, 0, 0, .4);
+}
+
+/* ================= SUNSET CORAL THEME ================= */
+:root {
+  --ink:   #351016;
+  --wine:  #A52E36;
+  --red:   #E25454;
+  --coral: #FF806A;
+  --peach: #FFB29D;
+  --blush: #FFE5DE;
+  accent-color: var(--red);
+}
+::selection { background: var(--coral); color: var(--ink); }
+
+/* ---- background ---- */
+body { background-color: var(--ink) !important; color: var(--blush); }
+body::after {                         /* ties the video to the palette */
+  content: "";
+  position: fixed; inset: 0;
+  background: rgba(53, 16, 22, .35);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---- navbar ---- */
+.glass-nav {
+  background: rgba(165, 46, 54, .38) !important;
+  border: 1px solid rgba(255, 178, 157, .35) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 229, 222, .45),
+    inset 0 -2px 4px rgba(255, 128, 106, .20),
+    0 10px 30px rgba(53, 16, 22, .5) !important;
+}
+.glass-nav.navbar .navbar-brand,
+.glass-nav.navbar .navbar-nav .nav-link {
+  color: var(--blush) !important;
+  text-shadow: 0 1px 6px rgba(53, 16, 22, .7);
+}
+.glass-nav.navbar .navbar-nav .nav-link:hover { color: var(--peach) !important; }
+.glass-nav.navbar .navbar-nav .nav-link.active { color: #fff !important; }
+.nav-glider::before {
+  background: rgba(226, 84, 84, .40);
+  border: 1px solid rgba(255, 178, 157, .65);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 229, 222, .85),
+    inset 0 -3px 5px rgba(226, 84, 84, .35),
+    0 5px 16px rgba(226, 84, 84, .5);
+}
+
+/* ---- hero ---- */
+.hero-badge {
+  background: rgba(165, 46, 54, .5);
+  border: 1px solid rgba(255, 178, 157, .6);
+  color: var(--blush);
+}
+main .hero h1 {
+  color: #fff;
+  text-shadow: 0 0 28px rgba(255, 128, 106, .7), 0 4px 14px rgba(53, 16, 22, .8);
+}
+main .hero p.lead {
+  color: var(--blush) !important;
+  text-shadow:
+    0 0 4px rgba(53, 16, 22, .9),
+    0 0 10px rgba(53, 16, 22, .85),
+    0 0 22px rgba(53, 16, 22, .8),
+    0 2px 3px rgba(53, 16, 22, .9);
+}
+main .hero .btn-light {
+  background: var(--red);
+  border: 2px solid rgba(255, 178, 157, .7);
+  color: #fff !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 229, 222, .45),
+    inset 0 -3px 6px rgba(165, 46, 54, .5),
+    0 10px 28px rgba(226, 84, 84, .6);
+}
+main .hero .btn-light:hover {
+  background: var(--coral);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 229, 222, .5),
+    inset 0 -3px 6px rgba(165, 46, 54, .4),
+    0 16px 36px rgba(255, 128, 106, .75);
+}
+main .hero .btn-outline-light {
+  background: rgba(53, 16, 22, .35);
+  border: 2px solid rgba(255, 229, 222, .8);
+  color: var(--blush);
+}
+main .hero .btn-outline-light:hover,
+main .hero .btn-outline-light.is-hover {      /* .is-hover = the glass-break shards */
+  background: var(--blush);
+  border-color: var(--blush);
+  color: var(--wine);
+  box-shadow: 0 14px 34px rgba(255, 178, 157, .45);
+}
+
+/* ---- headings and subtitles on the page ---- */
+main .text-danger { color: var(--coral) !important; }
+main > h1.text-danger,
+main > .text-center > h1.text-danger,
+main > h2.text-danger {
+  text-shadow: 0 2px 4px rgba(53, 16, 22, .75), 0 0 18px rgba(53, 16, 22, .6);
+}
+main .text-muted { color: var(--peach) !important; }
+
+/* ---- cards on Donor, Hospital, Contact, Signup, Login: blush glass, ink text ---- */
+main .card {
+  background: rgba(255, 229, 222, .62);
+  border: 1px solid rgba(255, 178, 157, .7);
+  color: var(--ink);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .8),
+    0 8px 24px rgba(53, 16, 22, .3) !important;
+}
+main .card:hover {
+  border-color: var(--coral);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .8),
+    0 14px 34px rgba(255, 128, 106, .4) !important;
+}
+main .card-header {
+  background: var(--wine) !important;
+  color: var(--blush) !important;
+  border: 0;
+}
+main .card .text-danger { color: var(--wine) !important; }
+main .card.bg-dark {
+  background: rgba(53, 16, 22, .78) !important;
+  color: var(--blush);
+}
+main .card.bg-dark .text-danger { color: var(--peach) !important; }
+
+/* ---- cards on the Home page: wine glass, blush text ---- */
+main:has(.hero) .card {
+  background: rgba(165, 46, 54, .38) !important;
+  border: 1px solid rgba(255, 178, 157, .3) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 229, 222, .3),
+    inset 0 -1px 3px rgba(255, 128, 106, .15),
+    0 10px 30px rgba(53, 16, 22, .45) !important;
+}
+main:has(.hero) .card:hover {
+  border-color: rgba(255, 178, 157, .6) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 229, 222, .4),
+    0 18px 40px rgba(255, 128, 106, .4) !important;
+}
+main:has(.hero) .card.stat-box { border-left: 2px solid var(--coral) !important; }
+main:has(.hero) .card,
+main:has(.hero) .card h1, main:has(.hero) .card h2, main:has(.hero) .card h3,
+main:has(.hero) .card h4, main:has(.hero) .card h5, main:has(.hero) .card h6,
+main:has(.hero) .card p, main:has(.hero) .card span, main:has(.hero) .card small,
+main:has(.hero) .card .card-text, main:has(.hero) .card .text-muted {
+  color: var(--blush) !important;
+  text-shadow: 0 1px 6px rgba(53, 16, 22, .7) !important;
+}
+/* stat numbers in peach with a coral glow */
+main:has(.hero) .card.stat-box .text-danger,
+main:has(.hero) .card.stat-box h1, main:has(.hero) .card.stat-box h2,
+main:has(.hero) .card.stat-box h3, main:has(.hero) .card.stat-box h4 {
+  color: var(--peach) !important;
+  text-shadow: 0 0 14px rgba(255, 128, 106, .75), 0 1px 6px rgba(53, 16, 22, .7) !important;
+}
+
+/* ---- the two section headings with small cards ---- */
+main section.home-panel > h2.text-danger {
+  color: var(--blush) !important;
+  background: rgba(165, 46, 54, .42) !important;
+  border: 1px solid rgba(255, 178, 157, .4) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 229, 222, .35),
+    0 10px 30px rgba(53, 16, 22, .45) !important;
+}
+
+/* ---- "Who Can Donate to Whom" table ---- */
+main section.home-panel .table-responsive {
+  background: rgba(165, 46, 54, .38) !important;
+  border: 1px solid rgba(255, 178, 157, .35) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 229, 222, .35),
+    0 10px 30px rgba(53, 16, 22, .45) !important;
+}
+main section.home-panel .table > :not(caption) > * > * {
+  color: var(--blush) !important;
+  border-color: rgba(255, 178, 157, .2) !important;
+}
+main section.home-panel .table thead th {
+  background: rgba(255, 178, 157, .16) !important;
+  color: var(--peach) !important;
+  border-bottom: 1px solid rgba(255, 178, 157, .55) !important;
+}
+main section.home-panel .table tbody tr:hover > * {
+  background-color: rgba(255, 128, 106, .18) !important;
+}
+main section.home-panel .table .badge {
+  background: var(--blush) !important;
+  color: var(--wine) !important;
+}
+main section.home-panel .table td:first-child:hover .badge,
+main section.home-panel .table th:first-child:hover .badge {
+  box-shadow: 0 0 18px rgba(255, 128, 106, .9), 0 6px 16px rgba(53, 16, 22, .4);
+}
+
+/* ---- tables on Donor / Hospital pages ---- */
+main .card .table thead th {
+  background: rgba(255, 178, 157, .45) !important;
+  color: var(--ink) !important;
+  border-bottom: 2px solid var(--wine) !important;
+}
+main .card .table > :not(caption) > * > * { color: var(--ink); }
+main .card .table tbody tr:hover > * { background-color: rgba(226, 84, 84, .15) !important; }
+
+/* ---- badges and buttons everywhere ---- */
+main .badge.bg-danger {
+  background-color: var(--wine) !important;
+  background-image: none;
+  color: var(--blush);
+  box-shadow: 0 2px 10px rgba(165, 46, 54, .45);
+}
+main .btn-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(226, 84, 84, .5);
+}
+main .btn-danger:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  box-shadow: 0 10px 28px rgba(255, 128, 106, .6);
+}
+main .btn-outline-danger { color: var(--coral); border-color: var(--coral); }
+main .btn-outline-danger:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* ---- forms ---- */
+main .form-label { color: var(--wine); font-weight: 600; }
+main .form-control, main .form-select,
+main input[type=text], main input[type=password],
+main input[type=email], main input[type=number], main textarea {
+  background-color: rgba(255, 229, 222, .8);
+  border: 1px solid rgba(165, 46, 54, .35);
+  color: var(--ink);
+}
+main .form-control::placeholder, main textarea::placeholder { color: rgba(53, 16, 22, .5); }
+main .form-control:focus, main .form-select:focus,
+main input:focus, main textarea:focus {
+  background-color: #fff;
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(226, 84, 84, .25);
+}
+
+/* ---- footer and dark call-to-action box ---- */
+footer.bg-dark {
+  background: var(--ink) !important;
+  border-top: 1px solid rgba(255, 178, 157, .3);
+  color: var(--peach);
+}
+main .bg-dark.rounded-3 {
+  background: rgba(53, 16, 22, .72) !important;
+  border: 1px solid rgba(255, 178, 157, .3);
+  color: var(--blush);
+}
+
+main .hero h1 {
+  font-family: 'Metal Mania', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 1.5px;
+}
+
+/* ===== call to action: no card, clear text, magnetic Sign Up ===== */
+main .bg-dark.rounded-3 {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 3rem 1rem 1rem !important;
+}
+main .bg-dark.rounded-3 h3 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: #ffffff !important;
+  text-shadow:
+    0 0 22px rgba(255, 128, 106, .65),
+    0 2px 4px rgba(53, 16, 22, .9),
+    0 0 18px rgba(53, 16, 22, .8);
+}
+main .bg-dark.rounded-3 p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--blush) !important;
+  text-shadow:
+    0 0 4px rgba(53, 16, 22, .9),
+    0 0 10px rgba(53, 16, 22, .85),
+    0 0 22px rgba(53, 16, 22, .8),
+    0 2px 3px rgba(53, 16, 22, .9);
+}
+main .bg-dark.rounded-3 .btn-lg {
+  padding: 1rem 2.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: .4rem;
+  margin-bottom: .4rem;
+}
+main .bg-dark.rounded-3 .btn-outline-light {
+  background: rgba(53, 16, 22, .35);
+  border: 2px solid rgba(255, 229, 222, .8);
+  color: var(--blush);
+}
+main .bg-dark.rounded-3 .btn-outline-light:hover {
+  background: var(--blush);
+  border-color: var(--blush);
+  color: var(--wine);
+}
+
+/* magnetic Sign Up */
+main .bg-dark.rounded-3 .btn-danger {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s, background .3s, color .3s, border-color .3s,
+    translate .55s cubic-bezier(.34, 1.56, .64, 1);      /* springy return */
+}
+main .bg-dark.rounded-3 .btn-danger.magnet {
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s, background .3s, color .3s, border-color .3s,
+    translate .12s ease-out;                             /* quick follow */
+}
+
+/* ===== fancy footer ===== */
+.site-footer {
+  position: relative;
+  background: rgba(53, 16, 22, .72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-top: 1px solid rgba(255, 178, 157, .35);
+  box-shadow: 0 -12px 40px rgba(53, 16, 22, .5), inset 0 1px 0 rgba(255, 229, 222, .25);
+  color: var(--blush);
+}
+.site-footer::before {                 /* glowing coral line along the top edge */
+  content: "";
+  position: absolute;
+  top: -1px; left: 10%; right: 10%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--coral);
+  box-shadow: 0 0 18px 2px rgba(255, 128, 106, .8);
+}
+.site-footer .footer-brand {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 128, 106, .6);
+  margin-bottom: .6rem;
+}
+.site-footer .footer-tag {
+  color: var(--blush);
+  max-width: 430px;
+  line-height: 1.7;
+}
+.site-footer .footer-cta {
+  display: inline-block;
+  margin-top: .4rem;
+  padding: .6rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--peach);
+  color: var(--blush);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
+}
+.site-footer .footer-cta:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(255, 128, 106, .45);
+}
+.site-footer .footer-title {
+  position: relative;
+  padding-bottom: .6rem;
+  margin-bottom: 1rem;
+  color: var(--peach);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.site-footer .footer-title::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 34px; height: 2px;
+  border-radius: 2px;
+  background: var(--coral);
+  transition: width .3s;
+}
+.site-footer [class*="col-"]:hover .footer-title::after { width: 64px; }
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: .65rem; color: var(--blush); }
+.footer-links a {
+  display: inline-block;
+  color: var(--blush);
+  text-decoration: none;
+  transition: color .25s, transform .25s;
+}
+.footer-links a:hover { color: var(--coral); transform: translateX(6px); }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 178, 157, .25);
+  padding: 1.1rem 0 1.4rem;
+  text-align: center;
+  color: var(--peach);
+  font-size: .95rem;
+}
+.footer-drop { display: inline-block; animation: dropFloat 2.4s ease-in-out infinite; }
+@keyframes dropFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ===== mobile menu animation (screens under 992px only) ===== */
+@media (max-width: 991.98px) {
+
+  /* 3 lines -> X, with a small spin */
+  .glass-nav .navbar-toggler {
+    border-color: rgba(255, 178, 157, .5);
+    transition: background .3s, border-color .3s, box-shadow .3s;
+  }
+  .glass-nav .navbar-toggler-icon {
+    filter: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FFE5DE' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .glass-nav .navbar-toggler[aria-expanded="true"] {
+    background: rgba(226, 84, 84, .3);
+    border-color: var(--peach, #FFB29D);
+    box-shadow: 0 0 16px rgba(255, 128, 106, .5);
+  }
+  .glass-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FFE5DE' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M6 6l18 18M24 6L6 24'/%3e%3c/svg%3e");
+    transform: rotate(180deg);
+  }
+
+  /* the menu opens, then each tab slides in one after another */
+  .glass-nav .navbar-collapse.collapsing .nav-link,
+  .glass-nav .navbar-collapse.show .nav-link {
+    animation: menuLink .5s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .glass-nav .navbar-nav .nav-link:nth-child(2) { animation-delay: .05s; }
+  .glass-nav .navbar-nav .nav-link:nth-child(3) { animation-delay: .10s; }
+  .glass-nav .navbar-nav .nav-link:nth-child(4) { animation-delay: .15s; }
+  .glass-nav .navbar-nav .nav-link:nth-child(5) { animation-delay: .20s; }
+  .glass-nav .navbar-nav .nav-link:nth-child(6) { animation-delay: .25s; }
+  .glass-nav .navbar-nav .nav-link:nth-child(7) { animation-delay: .30s; }
+
+  /* a little life when you tap a tab */
+  .glass-nav .navbar-nav .nav-link:active {
+    transform: scale(.97);
+    background: rgba(226, 84, 84, .25);
+  }
+}
+
+@keyframes menuLink {
+  from { opacity: 0; transform: translateX(-26px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav .navbar-collapse .nav-link { animation: none !important; }
+}
+
+/* ===== Donor / Hospital tables: shiny wine text ===== */
+main .card:has(.table) {
+  background: rgba(255, 229, 222, .82);      /* a bit more solid so dark text stays clear */
+}
+main .card .table > tbody > tr > * {
+  color: var(--wine) !important;
+  font-weight: 600;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .9),          /* light edge under each letter = glossy */
+    0 0 10px rgba(255, 128, 106, .35);        /* soft coral shine */
+  transition: text-shadow .3s;
+}
+main .card .table > tbody > tr > td:nth-child(2),
+main .card .table > tbody > tr > th:nth-child(2) {
+  font-weight: 800;                           /* the name stands out most */
+}
+main .card .table > tbody > tr:hover > * {
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 0 14px rgba(255, 128, 106, .85);        /* shine grows when you point at a row */
+}
+main .card .table .badge { text-shadow: none; }
+
+/* ===== glossy Donor / Hospital table ===== */
+main .card:has(.table) {
+  position: relative;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .95),
+    inset 0 -3px 8px rgba(255, 128, 106, .25),
+    0 14px 40px rgba(53, 16, 22, .4) !important;
+}
+/* light reflection across the top of the card */
+main .card:has(.table)::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 38%;
+  background: rgba(255, 255, 255, .22);
+  border-radius: 22px 22px 60% 60% / 22px 22px 26px 26px;
+  pointer-events: none;
+}
+main .card:has(.table) > * { position: relative; z-index: 2; }   /* keeps the text above the reflection */
+
+/* glossy header and rows */
+main .card .table thead th {
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, .7) !important;
+}
+main .card .table > tbody > tr > * {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75) !important;
+}
+
+/* blood group = small glossy card that grows on hover */
+main .card .table .badge.bg-danger {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: .5rem 1.1rem;
+  border-radius: 12px;
+  background: var(--wine) !important;
+  color: var(--blush) !important;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+  border: 1px solid rgba(255, 178, 157, .75);
+  text-shadow: 0 1px 2px rgba(53, 16, 22, .6) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .55),
+    inset 0 -3px 5px rgba(53, 16, 22, .35),
+    0 6px 14px rgba(53, 16, 22, .35) !important;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s, background .35s;
+}
+main .card .table .badge.bg-danger::before {          /* gloss band on the little card */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 50%;
+  background: rgba(255, 255, 255, .22);
+  pointer-events: none;
+}
+main .card .table td:has(.badge.bg-danger):hover .badge.bg-danger {
+  transform: scale(1.5);
+  position: relative;
+  z-index: 5;
+  background: var(--red) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .6),
+    inset 0 -3px 5px rgba(165, 46, 54, .5),
+    0 0 22px rgba(255, 128, 106, .9),
+    0 10px 22px rgba(53, 16, 22, .45) !important;
+}
+
+/* ===== fix: blood group card hover ===== */
+
+/* 1) no white lines on the rows */
+main .card .table thead th,
+main .card .table > tbody > tr > * { box-shadow: none !important; }
+
+/* 2) let the grown card show above the table instead of being cut off (computers and tablets) */
+@media (min-width: 768px) {
+  main .card .table-responsive { overflow: visible; }
+}
+
+/* 3) cleaner blood group card: no outline, no extra band */
+main .card .table .badge.bg-danger {
+  overflow: visible;
+  border: 0;
+  transform-origin: center;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .45),
+    inset 0 -3px 5px rgba(53, 16, 22, .35),
+    0 5px 12px rgba(53, 16, 22, .3) !important;
+}
+main .card .table .badge.bg-danger::before { display: none; }
+
+/* 4) hover: a modest size, and it sits above the other rows */
+main .card .table td:has(.badge.bg-danger):hover { position: relative; z-index: 20; }
+main .card .table td:has(.badge.bg-danger):hover .badge.bg-danger {
+  transform: scale(1.22);
+  border: 0;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .5),
+    inset 0 -3px 5px rgba(165, 46, 54, .5),
+    0 0 16px rgba(255, 128, 106, .8),
+    0 8px 18px rgba(53, 16, 22, .4) !important;
+}
+
+/* ===== blood group cards: glossy and brighter ===== */
+main .card .table .badge.bg-danger {
+  background: var(--red) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(53, 16, 22, .55) !important;
+  box-shadow:
+    inset 0 3px 3px rgba(255, 255, 255, .65),       /* bright light edge on top = gloss */
+    inset 0 -4px 6px rgba(165, 46, 54, .5),         /* deeper tone along the bottom */
+    0 0 12px rgba(226, 84, 84, .55),                /* soft glow */
+    0 5px 12px rgba(53, 16, 22, .3) !important;
+}
+main .card .table td:has(.badge.bg-danger):hover .badge.bg-danger {
+  background: var(--coral) !important;
+  box-shadow:
+    inset 0 3px 3px rgba(255, 255, 255, .75),
+    inset 0 -4px 6px rgba(226, 84, 84, .55),
+    0 0 22px rgba(255, 128, 106, .95),
+    0 8px 18px rgba(53, 16, 22, .4) !important;
+}
+
+/* ===== Become a Donor: confirmation animation ===== */
+main .text-center.mt-4 > a.btn-danger.btn-lg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+}
+main .text-center.mt-4 > a.btn-danger.btn-lg::after {      /* ripple ring */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--peach);
+  opacity: 0;
+  pointer-events: none;
+}
+main .text-center.mt-4 > a.btn-danger.btn-lg.confirmed {
+  background: var(--coral);
+  border-color: var(--blush);
+  pointer-events: none;
+  animation: confirmPop .55s cubic-bezier(.34, 1.56, .64, 1);
+}
+main .text-center.mt-4 > a.btn-danger.btn-lg.confirmed::after {
+  animation: confirmRing 1s ease-out .05s 2;
+}
+@keyframes confirmPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(.9); }
+  100% { transform: scale(1); }
+}
+@keyframes confirmRing {
+  0%   { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+.confirm-check {
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.confirm-check path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: drawCheck .45s ease-out .15s forwards;
+}
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+.confirm-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* ===== Donor / Hospital main card: liquid glass, readable light text ===== */
+main .card:has(.table) {
+  background: rgba(165, 46, 54, .38) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  border: 1px solid rgba(255, 178, 157, .3) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 229, 222, .4),
+    inset 0 -2px 6px rgba(255, 128, 106, .2),
+    0 14px 40px rgba(53, 16, 22, .5) !important;
+}
+main .card:has(.table)::before {              /* softer reflection so the text stays clear */
+  background: rgba(255, 255, 255, .09);
+}
+main .card:has(.table) .card-header {
+  background: rgba(226, 84, 84, .55) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(53, 16, 22, .6);
+}
+
+/* header row */
+main .card .table thead th {
+  background: rgba(255, 178, 157, .16) !important;
+  color: var(--peach) !important;
+  border-bottom: 1px solid rgba(255, 178, 157, .55) !important;
+  text-shadow: 0 1px 4px rgba(53, 16, 22, .6);
+}
+
+/* name, age, phone: light text with a dark halo and a coral shine */
+main .card .table > tbody > tr > * {
+  color: var(--blush) !important;
+  font-weight: 600;
+  text-shadow:
+    0 1px 5px rgba(53, 16, 22, .75),
+    0 0 12px rgba(255, 128, 106, .3) !important;
+  border-color: rgba(255, 178, 157, .2) !important;
+}
+main .card .table > tbody > tr > td:nth-child(2),
+main .card .table > tbody > tr > th:nth-child(2) {
+  color: #ffffff !important;
+  font-weight: 800;
+}
+main .card .table tbody tr:nth-child(even) > * {
+  background-color: rgba(255, 255, 255, .05) !important;
+}
+main .card .table tbody tr:hover > * {
+  background-color: rgba(255, 128, 106, .18) !important;
+  text-shadow:
+    0 1px 5px rgba(53, 16, 22, .75),
+    0 0 16px rgba(255, 128, 106, .85) !important;
+}
+
+/* ===== less red: darker, calmer glass for all cards ===== */
+:root {
+  --glass: rgba(53, 16, 22, .5);             /* the one value that controls the card colour */
+  --glass-edge: rgba(255, 178, 157, .25);
+}
+
+main:has(.hero) .card,
+main .card:has(.table),
+main section.home-panel > h2.text-danger,
+main section.home-panel .table-responsive {
+  background: var(--glass) !important;
+  backdrop-filter: blur(22px) saturate(105%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(105%) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 229, 222, .35),
+    inset 0 -2px 6px rgba(255, 178, 157, .12),
+    0 12px 32px rgba(0, 0, 0, .45) !important;
+}
+
+/* the title bar of the Donor / Hospital card: wine instead of bright red */
+main .card:has(.table) .card-header {
+  background: rgba(165, 46, 54, .5) !important;
+}
+
+/* ===== glossy "Become a Donor" buttons (Home hero + Donor page) ===== */
+main .hero .btn-light,
+main .text-center.mt-4 > a.btn-danger.btn-lg {
+  position: relative;
+  isolation: isolate;                          /* keeps the gloss band behind the text */
+  background: var(--red);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 178, 157, .6);
+  text-shadow: 0 1px 3px rgba(53, 16, 22, .6);
+  box-shadow:
+    inset 0 3px 3px rgba(255, 255, 255, .65),   /* bright light edge on top */
+    inset 0 -5px 8px rgba(165, 46, 54, .55),    /* deeper tone along the bottom */
+    0 0 18px rgba(226, 84, 84, .6),             /* soft glow */
+    0 10px 24px rgba(53, 16, 22, .4);
+}
+/* shiny highlight band across the top half */
+main .hero .btn-light::before,
+main .text-center.mt-4 > a.btn-danger.btn-lg::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px; left: 7%; right: 7%;
+  height: 44%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .3);
+  pointer-events: none;
+  transition: background .3s;
+}
+/* hover: brighter coral, stronger gloss and glow */
+main .hero .btn-light:hover,
+main .text-center.mt-4 > a.btn-danger.btn-lg:hover {
+  background: var(--coral);
+  box-shadow:
+    inset 0 3px 3px rgba(255, 255, 255, .75),
+    inset 0 -5px 8px rgba(226, 84, 84, .55),
+    0 0 26px rgba(255, 128, 106, .85),
+    0 14px 30px rgba(53, 16, 22, .45);
+}
+main .hero .btn-light:hover::before,
+main .text-center.mt-4 > a.btn-danger.btn-lg:hover::before {
+  background: rgba(255, 255, 255, .4);
+}
+
+/* the hero button's pulse ring, now keeping the gloss while it pulses */
+@keyframes pulseRed {
+  0%   { box-shadow: inset 0 3px 3px rgba(255,255,255,.65), inset 0 -5px 8px rgba(165,46,54,.55), 0 0 0 0 rgba(226,84,84,.6), 0 10px 24px rgba(53,16,22,.4); }
+  70%  { box-shadow: inset 0 3px 3px rgba(255,255,255,.65), inset 0 -5px 8px rgba(165,46,54,.55), 0 0 0 16px rgba(226,84,84,0), 0 10px 24px rgba(53,16,22,.4); }
+  100% { box-shadow: inset 0 3px 3px rgba(255,255,255,.65), inset 0 -5px 8px rgba(165,46,54,.55), 0 0 0 0 rgba(226,84,84,0), 0 10px 24px rgba(53,16,22,.4); }
+}
+
+/* remove the white band (the "cloud") from the glossy buttons */
+main .hero .btn-light::before,
+main .text-center.mt-4 > a.btn-danger.btn-lg::before {
+  display: none !important;
+}
+
+/* ===== Donor / Hospital table card: frosted white glass ===== */
+main .card:has(.table) {
+  background: rgba(255, 255, 255, .62) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .95),
+    inset 0 -3px 8px rgba(255, 178, 157, .25),
+    0 14px 40px rgba(53, 16, 22, .4) !important;
+}
+
+/* title bar ("Registered Donors"): bright red glass with white text */
+main .card:has(.table) .card-header {
+  background: rgba(226, 84, 84, .9) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(53, 16, 22, .5);
+}
+
+/* column headings */
+main .card .table thead th {
+  background: rgba(165, 46, 54, .14) !important;
+  color: var(--wine) !important;
+  border-bottom: 2px solid rgba(165, 46, 54, .6) !important;
+  text-shadow: none;
+}
+
+/* name, age, phone: shiny wine */
+main .card .table > tbody > tr > * {
+  color: var(--wine) !important;
+  font-weight: 600;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .9),
+    0 0 10px rgba(255, 128, 106, .3) !important;
+  border-color: rgba(165, 46, 54, .15) !important;
+}
+main .card .table > tbody > tr > td:nth-child(2),
+main .card .table > tbody > tr > th:nth-child(2) {
+  color: var(--wine) !important;
+  font-weight: 800;
+}
+main .card .table tbody tr:nth-child(even) > * {
+  background-color: rgba(255, 255, 255, .45) !important;
+}
+main .card .table tbody tr:hover > * {
+  background-color: rgba(226, 84, 84, .14) !important;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 0 14px rgba(255, 128, 106, .8) !important;
+}
+
+/* ===== city pill on the Hospital page: palette colours ===== */
+main .card .table .badge.bg-secondary {
+  background: var(--peach) !important;
+  color: var(--wine) !important;
+  font-weight: 700;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 0;
+  text-shadow: none !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .8),      /* bright light edge on top */
+    inset 0 -3px 5px rgba(226, 84, 84, .3),       /* soft warm tone along the bottom */
+    0 4px 10px rgba(165, 46, 54, .25) !important;
+  transition: background .3s, box-shadow .3s;
+}
+main .card .table tbody tr:hover .badge.bg-secondary {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .8),
+    inset 0 -3px 5px rgba(165, 46, 54, .3),
+    0 0 14px rgba(255, 128, 106, .7) !important;
+}
+
+/* ===== Hospital page "Contact Us" button: solid, glossy, clearly visible ===== */
+main .text-center.mt-4 > a.btn-outline-danger.btn-lg {
+  background: var(--blush);
+  color: var(--wine) !important;
+  font-weight: 800;
+  letter-spacing: .3px;
+  padding: 1rem 2.6rem;
+  border: 2px solid #ffffff;
+  text-shadow: none;
+  box-shadow:
+    inset 0 3px 3px rgba(255, 255, 255, .95),     /* bright light edge on top */
+    inset 0 -4px 7px rgba(255, 178, 157, .6),     /* warm peach tone along the bottom */
+    0 0 20px rgba(255, 229, 222, .45),            /* soft glow so it lifts off the video */
+    0 10px 24px rgba(53, 16, 22, .45);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), background .3s, color .3s, box-shadow .3s;
+}
+main .text-center.mt-4 > a.btn-outline-danger.btn-lg:hover {
+  background: var(--coral);
+  border-color: #ffffff;
+  color: #ffffff !important;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    inset 0 3px 3px rgba(255, 255, 255, .75),
+    inset 0 -4px 7px rgba(226, 84, 84, .5),
+    0 0 26px rgba(255, 128, 106, .85),
+    0 14px 30px rgba(53, 16, 22, .5);
+}
+main .text-center.mt-4 > a.btn-outline-danger.btn-lg:active {
+  transform: translateY(0) scale(.98);
 }

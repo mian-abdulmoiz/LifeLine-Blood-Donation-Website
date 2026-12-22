@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
 </head>
@@ -202,39 +203,42 @@
 (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    var RANGE = 90;        /* px around the button where it starts to attract */
-    var STRENGTH = 0.3;    /* how strongly it follows the mouse */
-    var MAX_X = 22, MAX_Y = 14;   /* the most it can move, in px */
-    var curX = 0, curY = 0;
+    var SELECTORS = 'main .hero .btn-light, main .bg-dark.rounded-3 .btn-danger';
+    var RANGE = 90;                 /* px around the button where it starts to attract */
+    var STRENGTH = 0.3;             /* how strongly it follows the mouse */
+    var MAX_X = 22, MAX_Y = 14;     /* the most it can move, in px */
+    var shift = new WeakMap();
 
+    function clamp(v, m) { return Math.max(-m, Math.min(m, v)); }
     function setShift(btn, x, y) {
-        curX = x; curY = y;
+        shift.set(btn, { x: x, y: y });
         btn.style.setProperty('--mx', x + 'px');
         btn.style.setProperty('--my', y + 'px');
     }
 
     document.addEventListener('mousemove', function (e) {
-        var btn = document.querySelector('main .hero .btn-light');
-        if (!btn) return;
-        var r = btn.getBoundingClientRect();
-        var cx = r.left + r.width / 2 - curX;     /* button centre without its own shift */
-        var cy = r.top + r.height / 2 - curY;
-        var dx = e.clientX - cx, dy = e.clientY - cy;
-        var near = Math.abs(dx) < r.width / 2 + RANGE && Math.abs(dy) < r.height / 2 + RANGE;
-        if (near) {
-            btn.classList.add('magnet');
-            setShift(btn,
-                Math.max(-MAX_X, Math.min(MAX_X, dx * STRENGTH)),
-                Math.max(-MAX_Y, Math.min(MAX_Y, dy * STRENGTH)));
-        } else if (btn.classList.contains('magnet')) {
-            btn.classList.remove('magnet');
-            setShift(btn, 0, 0);
-        }
+        document.querySelectorAll(SELECTORS).forEach(function (btn) {
+            var s = shift.get(btn) || { x: 0, y: 0 };
+            var r = btn.getBoundingClientRect();
+            var cx = r.left + r.width / 2 - s.x;      /* button centre without its own shift */
+            var cy = r.top + r.height / 2 - s.y;
+            var dx = e.clientX - cx, dy = e.clientY - cy;
+            var near = Math.abs(dx) < r.width / 2 + RANGE && Math.abs(dy) < r.height / 2 + RANGE;
+            if (near) {
+                btn.classList.add('magnet');
+                setShift(btn, clamp(dx * STRENGTH, MAX_X), clamp(dy * STRENGTH, MAX_Y));
+            } else if (btn.classList.contains('magnet')) {
+                btn.classList.remove('magnet');
+                setShift(btn, 0, 0);
+            }
+        });
     });
 
     document.addEventListener('mouseleave', function () {
-        var btn = document.querySelector('main .hero .btn-light');
-        if (btn) { btn.classList.remove('magnet'); setShift(btn, 0, 0); }
+        document.querySelectorAll(SELECTORS).forEach(function (btn) {
+            btn.classList.remove('magnet');
+            setShift(btn, 0, 0);
+        });
     });
 })();
 </script>
@@ -349,10 +353,172 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="bg-dark text-white text-center py-3 mt-auto">
-        <p class="mb-0">&copy; 2026 LifeLine Blood Donation Network. Every drop saves a life.</p>
-    </footer>
+    <footer class="site-footer mt-auto">
+    <div class="container">
+        <div class="row gy-4 pt-5 pb-4">
+            <div class="col-lg-5">
+                <h4 class="footer-brand">LifeLine</h4>
+                <p class="footer-tag">Connecting blood donors with hospitals that urgently need them. One donation can save up to three lives.</p>
+                <a href="/signup/" class="footer-cta">Become a donor</a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h6 class="footer-title">Quick Links</h6>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/Donor/">Donor</a></li>
+                    <li><a href="/hospital/">Hospital</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-4">
+                <h6 class="footer-title">Get in Touch</h6>
+                <ul class="footer-links">
+                    <li>📍 LifeLine Head Office, Lahore, Pakistan</li>
+                    <li>📞 0300-1234567</li>
+                    <li>✉️ help@lifeline.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 LifeLine Blood Donation Network. Every drop saves a life. <span class="footer-drop">🩸</span></p>
+        </div>
+    </div>
+</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    function countUp(el) {
+        var m = el.textContent.trim().match(/^(\d[\d,]*)(\D*)$/);
+        if (!m) return;
+        var comma = m[1].indexOf(',') > -1;
+        var target = parseInt(m[1].replace(/,/g, ''), 10);
+        var suffix = m[2];
+        var start = performance.now(), dur = 1400;
+        (function step(now) {
+            var t = Math.min((now - start) / dur, 1);
+            var v = Math.round(target * (1 - Math.pow(1 - t, 3)));
+            el.textContent = (comma ? v.toLocaleString('en-US') : v) + suffix;
+            if (t < 1) requestAnimationFrame(step);
+        })(start);
+    }
+
+    var io;
+    function init() {
+        var cards = document.querySelectorAll('main:has(.hero) .card');
+        if (!cards.length) return;
+        if (io) io.disconnect();
+        io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var card = e.target;
+                io.unobserve(card);
+                card.classList.add('in');
+                if (card.classList.contains('stat-box')) {
+                    card.querySelectorAll('*').forEach(function (n) {
+                        if (!n.children.length) countUp(n);
+                    });
+                }
+                setTimeout(function () {          /* hand control back to hover effects */
+                    card.classList.remove('reveal-card', 'in');
+                }, 1500);
+            });
+        }, { threshold: 0.2 });
+        cards.forEach(function (c, i) {
+            c.style.setProperty('--d', (i % 4) * 0.12 + 's');
+            c.classList.add('reveal-card');
+            io.observe(c);
+        });
+    }
+
+    init();
+    /* your pages swap without reloading, so run again when <main> is replaced */
+    new MutationObserver(function (muts) {
+        if (muts.some(function (m) {
+            return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeName === 'MAIN'; });
+        })) init();
+    }).observe(document.body, { childList: true });
+})();
+</script>
+
+<script>
+(function () {
+    function wrapPanels() {
+        document.querySelectorAll('main > h2.text-danger').forEach(function (h) {
+            if (h.parentNode.classList.contains('home-panel')) return;
+            var body = h.nextElementSibling;
+            if (!body) return;
+            var sec = document.createElement('section');
+            sec.className = 'home-panel';
+            h.parentNode.insertBefore(sec, h);
+            sec.appendChild(h);
+            sec.appendChild(body);
+        });
+    }
+    wrapPanels();
+    /* your pages swap without reloading, so wrap again when <main> is replaced */
+    new MutationObserver(function (muts) {
+        if (muts.some(function (m) {
+            return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeName === 'MAIN'; });
+        })) wrapPanels();
+    }).observe(document.body, { childList: true });
+})();
+</script>
+
+<script>
+(function () {
+    var SEL = 'main .text-center.mt-4 > a.btn-danger.btn-lg';
+    var COLORS = ['#FF806A', '#FFB29D', '#FFE5DE', '#E25454'];
+
+    function burst(btn) {
+        var pr = btn.parentNode;
+        if (getComputedStyle(pr).position === 'static') pr.style.position = 'relative';
+        var r = btn.getBoundingClientRect(), p = pr.getBoundingClientRect();
+        var cx = r.left - p.left + r.width / 2, cy = r.top - p.top + r.height / 2;
+        for (var i = 0; i < 14; i++) {
+            var d = document.createElement('span');
+            d.className = 'confirm-dot';
+            d.style.left = cx + 'px';
+            d.style.top = cy + 'px';
+            d.style.background = COLORS[i % COLORS.length];
+            pr.appendChild(d);
+            var a = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
+            var dist = 70 + Math.random() * 60;
+            var anim = d.animate([
+                { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+                { transform: 'translate(calc(-50% + ' + Math.cos(a) * dist + 'px), calc(-50% + ' + Math.sin(a) * dist + 'px)) scale(.2)', opacity: 0 }
+            ], { duration: 750 + Math.random() * 250, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+            anim.onfinish = (function (el) { return function () { el.remove(); }; })(d);
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest(SEL);
+        if (!btn) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (btn.dataset.go === '1') { btn.dataset.go = ''; return; }   /* let the real click through */
+        e.preventDefault();
+        e.stopPropagation();
+        if (btn.dataset.busy === '1') return;
+        btn.dataset.busy = '1';
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        btn.style.minWidth = btn.offsetWidth + 'px';
+        btn.classList.add('confirmed');
+        btn.innerHTML = '<svg class="confirm-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Thank you, donor!</span>';
+        if (!reduce) burst(btn);
+
+        setTimeout(function () {
+            btn.dataset.go = '1';
+            btn.click();
+            btn.dataset.busy = '';
+        }, reduce ? 200 : 1250);
+    }, true);
+})();
+</script>
+
 </body>
 </html>

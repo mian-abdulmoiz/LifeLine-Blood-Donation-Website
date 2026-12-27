@@ -9,4 +9,5 @@ urlpatterns = [
     path('Donor/', views.Donor, name='Donor'),
     path('contact/', views.contact, name='contact'),
     path('hospital/', views.hospital, name='hospital'),
+    path('logout/', views.logout, name='logout'),
 ]    
